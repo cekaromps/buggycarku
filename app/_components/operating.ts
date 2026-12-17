@@ -20,7 +20,7 @@ function minutesNow() {
 }
 
 export function useIsOperating() {
-  true
+  return true
 }
 
 // null until the first check, so the first render never flashes "closed"
