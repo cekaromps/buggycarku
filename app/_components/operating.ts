@@ -19,17 +19,21 @@ function minutesNow() {
   return h * 60 + m;
 }
 
-// null until the first check, so the first render never flashes "closed"
 export function useIsOperating() {
-  const [open, setOpen] = useState<boolean | null>(null);
-  useEffect(() => {
-    const check = () => {
-      const t = minutesNow();
-      setOpen(t >= OPEN_MIN && t < CLOSE_MIN);
-    };
-    check();
-    const id = setInterval(check, 15000);
-    return () => clearInterval(id);
-  }, []);
-  return open;
+  true
 }
+
+// null until the first check, so the first render never flashes "closed"
+// export function useIsOperating() {
+//   const [open, setOpen] = useState<boolean | null>(null);
+//   useEffect(() => {
+//     const check = () => {
+//       const t = minutesNow();
+//       setOpen(t >= OPEN_MIN && t < CLOSE_MIN);
+//     };
+//     check();
+//     const id = setInterval(check, 15000);
+//     return () => clearInterval(id);
+//   }, []);
+//   return open;
+// }
